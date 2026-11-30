@@ -24,6 +24,13 @@
           "model": "Modèle"
         }
       },
+      "model": {
+        "title": "Modèle du robot",
+        "description": "Le cloud POWERbot-S n'indique pas le modèle de {name}. Choisissez-le : seul le POWERbot-S VR7700 pour l'Europe peut être piloté, tout autre modèle est en lecture seule.",
+        "data": {
+          "model": "Modèle"
+        }
+      },
       "reauth_confirm": {
         "title": "Se reconnecter",
         "description": "La connexion POWERbot-S enregistrée ne fonctionne plus. Saisissez à nouveau votre mot de passe.",
@@ -271,7 +278,7 @@
     },
     "unknown_model": {
       "title": "{name} est en lecture seule",
-      "description": "Home Assistant n'a pas pu déterminer le modèle de {name} : il affiche l'état du robot mais ne lui envoie pas de commandes. S'il s'agit d'un POWERbot-S VR7700 pour l'Europe, supprimez l'intégration puis ajoutez-la à nouveau en choisissant ce modèle à l'étape de l'ID du robot."
+      "description": "Home Assistant n'a pas pu déterminer le modèle de {name} : il affiche l'état du robot mais ne lui envoie pas de commandes. S'il s'agit d'un POWERbot-S VR7700 pour l'Europe, supprimez l'intégration puis ajoutez-la à nouveau : la configuration demande le modèle quand le cloud ne l'indique pas."
     }
   },
   "selector": {

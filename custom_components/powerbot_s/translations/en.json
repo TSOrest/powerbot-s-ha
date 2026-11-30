@@ -24,6 +24,13 @@
           "model": "Model"
         }
       },
+      "model": {
+        "title": "Robot model",
+        "description": "The POWERbot-S cloud doesn't say which model {name} is. Choose it: only the POWERbot-S VR7700 for Europe can be controlled; any other model is shown read-only.",
+        "data": {
+          "model": "Model"
+        }
+      },
       "reauth_confirm": {
         "title": "Sign in again",
         "description": "The saved POWERbot-S login no longer works. Enter your account password again.",
@@ -271,7 +278,7 @@
     },
     "unknown_model": {
       "title": "{name} is shown read-only",
-      "description": "Home Assistant could not find out which model {name} is, so it shows the robot's state but does not send it commands. If it is a POWERbot-S VR7700 for Europe, remove the integration and add it again, choosing that model in the robot ID step."
+      "description": "Home Assistant could not find out which model {name} is, so it shows the robot's state but does not send it commands. If it is a POWERbot-S VR7700 for Europe, remove the integration and add it again: setup asks for the model when the cloud doesn't give it."
     }
   },
   "selector": {

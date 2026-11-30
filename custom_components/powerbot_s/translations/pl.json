@@ -24,6 +24,13 @@
           "model": "Model"
         }
       },
+      "model": {
+        "title": "Model robota",
+        "description": "Chmura POWERbot-S nie podaje, jakim modelem jest {name}. Wybierz go: sterować można tylko POWERbot-S VR7700 na Europę, każdy inny model jest tylko do odczytu.",
+        "data": {
+          "model": "Model"
+        }
+      },
       "reauth_confirm": {
         "title": "Zaloguj ponownie",
         "description": "Zapisane logowanie POWERbot-S przestało działać. Wpisz ponownie hasło.",
@@ -271,7 +278,7 @@
     },
     "unknown_model": {
       "title": "{name} jest tylko do odczytu",
-      "description": "Home Assistant nie ustalił, jakim modelem jest {name}, więc pokazuje stan robota, ale nie wysyła mu poleceń. Jeśli to POWERbot-S VR7700 na Europę, usuń integrację i dodaj ją ponownie, wybierając ten model w kroku z ID robota."
+      "description": "Home Assistant nie ustalił, jakim modelem jest {name}, więc pokazuje stan robota, ale nie wysyła mu poleceń. Jeśli to POWERbot-S VR7700 na Europę, usuń integrację i dodaj ją ponownie: konfiguracja zapyta o model, gdy chmura go nie podaje."
     }
   },
   "selector": {
