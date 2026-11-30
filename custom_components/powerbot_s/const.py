@@ -46,8 +46,8 @@ PARTS_HOSTS = {
 # but stays read-only until someone confirms control works on it.
 SUPPORTED_SN8 = ("610VR510",)
 SUPPORTED_PROTO_VERSIONS = (0,)
-# Models offered when the robot is added by its device id (the device list was
-# empty, so the model can't be read): choice -> (sn8, protocol version).
+# Models offered when the cloud doesn't give the robot's model (added by its
+# device id, or listed without a model code): choice -> (sn8, protocol version).
 # Anything else is shown read-only.
 MANUAL_MODELS = {"vr7700_eu": ("610VR510", 0)}
 MANUAL_MODEL_OTHER = "other"

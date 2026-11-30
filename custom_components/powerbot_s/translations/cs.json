@@ -24,6 +24,13 @@
           "model": "Model"
         }
       },
+      "model": {
+        "title": "Model robota",
+        "description": "Cloud POWERbot-S neuvádí, jaký model je {name}. Vyberte ho: ovládat lze jen POWERbot-S VR7700 pro Evropu, jakýkoli jiný model je jen pro čtení.",
+        "data": {
+          "model": "Model"
+        }
+      },
       "reauth_confirm": {
         "title": "Znovu přihlásit",
         "description": "Uložené přihlášení POWERbot-S již nefunguje. Zadejte znovu heslo.",
@@ -271,7 +278,7 @@
     },
     "unknown_model": {
       "title": "{name} je jen pro čtení",
-      "description": "Home Assistant nezjistil, jaký model je {name}, proto zobrazuje stav robota, ale neposílá mu příkazy. Pokud jde o POWERbot-S VR7700 pro Evropu, odeberte integraci a přidejte ji znovu a v kroku s ID robota vyberte tento model."
+      "description": "Home Assistant nezjistil, jaký model je {name}, proto zobrazuje stav robota, ale neposílá mu příkazy. Pokud jde o POWERbot-S VR7700 pro Evropu, odeberte integraci a přidejte ji znovu: nastavení se na model zeptá, když ho cloud neuvádí."
     }
   },
   "selector": {

@@ -41,8 +41,11 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
-# Model choice in the manual step, see MANUAL_MODELS
+# Model choice when the model can't be read, see MANUAL_MODELS
 CONF_MODEL = "model"
+MODEL_SELECTOR = SelectSelector(
+    SelectSelectorConfig(options=[*MANUAL_MODELS, MANUAL_MODEL_OTHER], translation_key="model")
+)
 
 CREDENTIALS_SCHEMA = vol.Schema(
     {
@@ -67,6 +70,7 @@ class PowerBotConfigFlow(ConfigFlow, domain=DOMAIN):
         self._devices: dict[str, str] = {}  # device id -> name
         self._models: dict[str, dict[str, Any]] = {}  # device id -> model data
         self._client: PowerBotApiClient | None = None
+        self._device_id: str | None = None  # robot waiting for its model in the model step
 
     async def _async_login(self, email: str, password: str) -> PowerBotApiClient:
         client = PowerBotApiClient(
@@ -117,7 +121,7 @@ class PowerBotConfigFlow(ConfigFlow, domain=DOMAIN):
                 if not self._devices:
                     return self.async_abort(reason="already_configured")
                 if len(self._devices) == 1:
-                    return await self._async_create(next(iter(self._devices)))
+                    return await self._async_pick(next(iter(self._devices)))
                 return await self.async_step_select_device()
 
         return self.async_show_form(
@@ -131,7 +135,7 @@ class PowerBotConfigFlow(ConfigFlow, domain=DOMAIN):
     ) -> ConfigFlowResult:
         """Let the user pick a robot when the account has several."""
         if user_input is not None:
-            return await self._async_create(user_input[CONF_DEVICE_ID])
+            return await self._async_pick(user_input[CONF_DEVICE_ID])
 
         options = [
             SelectOptionDict(value=device_id, label=f"{name} ({device_id})")
@@ -157,11 +161,7 @@ class PowerBotConfigFlow(ConfigFlow, domain=DOMAIN):
                 errors["base"] = "cannot_connect"
             else:
                 if state:
-                    if model := MANUAL_MODELS.get(user_input[CONF_MODEL]):
-                        self._models[device_id] = {
-                            CONF_SN8: model[0],
-                            CONF_PROTO_VERSION: model[1],
-                        }
+                    self._set_model(device_id, user_input[CONF_MODEL])
                     return await self._async_create(device_id)
                 errors["base"] = "device_not_found"
 
@@ -171,18 +171,41 @@ class PowerBotConfigFlow(ConfigFlow, domain=DOMAIN):
                 vol.Schema(
                     {
                         vol.Required(CONF_DEVICE_ID): str,
-                        vol.Required(CONF_MODEL): SelectSelector(
-                            SelectSelectorConfig(
-                                options=[*MANUAL_MODELS, MANUAL_MODEL_OTHER],
-                                translation_key="model",
-                            )
-                        ),
+                        vol.Required(CONF_MODEL): MODEL_SELECTOR,
                     }
                 ),
                 user_input,
             ),
             errors=errors,
         )
+
+    async def async_step_model(
+        self, user_input: dict[str, Any] | None = None
+    ) -> ConfigFlowResult:
+        """Ask for the model of a listed robot whose model code the cloud doesn't give."""
+        assert self._device_id is not None
+        if user_input is not None:
+            self._set_model(self._device_id, user_input[CONF_MODEL])
+            return await self._async_create(self._device_id)
+
+        return self.async_show_form(
+            step_id="model",
+            data_schema=vol.Schema({vol.Required(CONF_MODEL): MODEL_SELECTOR}),
+            description_placeholders={"name": self._devices.get(self._device_id, self._device_id)},
+        )
+
+    async def _async_pick(self, device_id: str) -> ConfigFlowResult:
+        """Add a listed robot, asking for its model first if the cloud doesn't give one."""
+        if device_id in self._models:
+            return await self._async_create(device_id)
+        await self.async_set_unique_id(device_id)
+        self._abort_if_unique_id_configured()
+        self._device_id = device_id
+        return await self.async_step_model()
+
+    def _set_model(self, device_id: str, choice: str) -> None:
+        if model := MANUAL_MODELS.get(choice):
+            self._models[device_id] = {CONF_SN8: model[0], CONF_PROTO_VERSION: model[1]}
 
     async def _async_create(self, device_id: str) -> ConfigFlowResult:
         await self.async_set_unique_id(device_id)
